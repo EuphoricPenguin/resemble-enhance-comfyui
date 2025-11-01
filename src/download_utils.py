@@ -109,6 +109,24 @@ def ensure_models_downloaded():
         return True
 
 
+def download_model(run_dir=None):
+    """
+    Download and return model path for local implementation.
+    
+    Args:
+        run_dir: Optional custom model directory
+    Returns:
+        Path to model directory
+    """
+    if run_dir is not None:
+        return Path(run_dir)
+    
+    # Use the default downloaded models
+    downloader = ModelDownloader()
+    ensure_models_downloaded()
+    return downloader.get_model_path()
+
+
 # Alternative method using git-lfs
 class GitLFSDownloader:
     """Alternative downloader using git-lfs if available"""

@@ -1,14 +1,6 @@
 # ComfyUI Resemble Enhance Node
 
-A custom ComfyUI node for audio enhancement using Resemble AI's Resemble Enhance model.
-
-## Features
-
-- **Audio Enhancement**: Improve audio quality using AI-powered enhancement
-- **Multiple ODE Solvers**: Choose between Midpoint, RK4, and Euler solvers
-- **Configurable Parameters**: Adjust number of function evaluations and prior temperature
-- **Denoising Option**: Optional denoising before enhancement
-- **Automatic Model Download**: Downloads models automatically without requiring HuggingFace API key
+A custom ComfyUI node for audio enhancement using Resemble AI's Resemble Enhance model, with a local patch that avoids deepspeed dependency.
 
 ## Installation
 
@@ -23,13 +15,7 @@ A custom ComfyUI node for audio enhancement using Resemble AI's Resemble Enhance
    cd comfyui_resemble_enhance
    pip install -r requirements.txt
    ```
-
-3. Ensure you have the main Resemble Enhance repository:
-   ```bash
-   git clone https://github.com/resemble-ai/resemble-enhance.git
-   ```
-
-4. Restart ComfyUI
+3. Restart ComfyUI
 
 ## Usage
 
@@ -41,21 +27,16 @@ A custom ComfyUI node for audio enhancement using Resemble AI's Resemble Enhance
    - **CFM Prior Temperature**: Higher values can improve quality but reduce stability (0.0-1.0, default: 0.5)
    - **Denoise Before Enhancement**: Enable if your audio contains heavy background noise
 
-## Node Parameters
-
-### Inputs
-- **audio**: Input audio tensor
-- **cfm_solver**: ODE solver method (Midpoint, RK4, Euler)
-- **cfm_nfe**: Number of function evaluations (1-128)
-- **cfm_prior_temperature**: Prior temperature (0.0-1.0)
-- **denoise_before_enhancement**: Boolean flag for denoising
-
-### Outputs
-- **enhanced_audio**: Enhanced audio tensor
-
 ## Model Download
 
 The node automatically downloads the required models from HuggingFace without requiring an API key. The models are stored in the `models` directory within the node folder.
+
+## Features
+
+- **No DeepSpeed Dependency**: The node uses a patched version of Resemble Enhance that replaces deepspeed with standard PyTorch distributed training utilities
+- **Avoids asyncio Issues**: By removing deepspeed, the node avoids potential asyncio conflicts in certain environments
+- **Automatic Model Download**: Downloads required models automatically
+- **ComfyUI Integration**: Seamlessly integrates with ComfyUI workflows
 
 ## Requirements
 
@@ -67,19 +48,18 @@ The node automatically downloads the required models from HuggingFace without re
 - SoundFile 0.12.1+
 - tqdm 4.66.1+
 - resampy 0.4.2+
+- pandas>=2.1.3
+- omegaconf>=2.3.0
+- scipy>=1.11.4
+- accelerate>=0.30.1
 
-## Troubleshooting
+## Technical Details
 
-- If models fail to download, check your internet connection
-- Ensure the resemble-enhance repository is available in the parent directory
-- For large audio files, consider using smaller chunk sizes
-- GPU acceleration is automatically used if available
+This node includes a local patch that modifies the Resemble Enhance library to:
+- Replace deepspeed with standard PyTorch distributed utilities
+- Use a minimal Engine class instead of DeepSpeedEngine
+- Maintain full functionality while avoiding asyncio dependencies
 
 ## License
 
 This project is licensed under the MIT License - see the LICENSE file for details.
-
-## Acknowledgments
-
-- [Resemble AI](https://www.resemble.ai/) for the Resemble Enhance model
-- [ComfyUI](https://github.com/comfyanonymous/ComfyUI) for the amazing UI framework

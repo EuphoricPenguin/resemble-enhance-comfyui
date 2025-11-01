@@ -1,3 +1,5 @@
+# These dependencies should already be available in ComfyUI environment
+# We use flexible constraints to avoid conflicts with existing packages
 torch>=2.1.1
 torchaudio>=2.1.1
 numpy>=1.26.2
@@ -5,3 +7,8 @@ librosa>=0.10.1
 soundfile>=0.12.1
 tqdm>=4.66.1
 resampy>=0.4.2
+pandas>=2.1.3
+omegaconf>=2.3.0
+scipy>=1.11.4
+accelerate>=0.30.1
+tabulate>=0.8.10
