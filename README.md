@@ -1,4 +1,4 @@
-# ComfyUI Resemble Enhance Node
+# ComfyUI Resemble Enhance
 
 ![node](image.png)
 
