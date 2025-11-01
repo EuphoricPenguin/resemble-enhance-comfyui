@@ -2,7 +2,7 @@
 
 ![node](image.png)
 
-A custom ComfyUI node for audio enhancement using Resemble AI's Resemble Enhance model.
+A custom ComfyUI node for audio enhancement using Resemble AI's Resemble Enhance model. Created using OpenHands, Cline, and DeepSeek.
 
 ## Installation
 
