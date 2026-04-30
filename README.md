@@ -9,7 +9,7 @@ A custom ComfyUI node for audio enhancement using Resemble AI's Resemble Enhance
 1. Clone this repository into your ComfyUI `custom_nodes` directory:
    ```bash
    cd ComfyUI/custom_nodes
-   git clone https://github.com/EuphoricPenguin/comfyui_resemble_enhance
+   git clone https://github.com/EuphoricPenguin/resemble-enhance-comfyui
    ```
 
 2. Install dependencies:
